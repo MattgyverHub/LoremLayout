@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Sprout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hamburger button (mobile/tablet only) -->
+  <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- Navigation overlay (mobile/tablet) -->
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <nav class="nav-overlay" aria-hidden="true">
+    <button class="nav-close" aria-label="Close menu">×</button>
+    <ul class="nav-list">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main grid container -->
+  <div class="page-grid layout-1">
+    <!-- Side column navigation (desktop only) -->
+    <nav class="left-nav">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Rotated labels (desktop only) -->
+    <div class="left-label">RANDOM SPROUT</div>
+    <div class="right-label">EDITORIAL LAYOUTS</div>
+
+    <!-- Content Components - Visual blocks first, then text content for proper stacking -->
+    
+    <!-- Visual blocks -->
+    <div class="hero-block"></div>
+    <div class="hero-image"></div>
+    <div class="pull-quote-block"></div>
+    <div class="accent-callout-block"></div>
+    <div class="tall-quote-block"></div>
+    <div class="dark-square"></div>
+    
+    <!-- Text content -->
+    <div class="hero-area">
+      <h1 class="hero-title">Exploring the Boundaries of Editorial Design</h1>
+    </div>
+
+    <div class="body-columns">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+    </div>
+
+    <div class="pull-quote">
+      <blockquote>"Design is not just what it looks like. Design is how it works."</blockquote>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-thumb"></div>
+      <h3>Jane Designer</h3>
+      <p>Creative Director</p>
+    </div>
+
+    <div class="accent-callout">
+      <h2 class="callout-title">Seven Layouts, One Story</h2>
+    </div>
+
+    <div class="feature-card-1">
+      <h4>Feature One</h4>
+      <p>Innovative approaches to modern editorial design that push the boundaries of traditional layouts.</p>
+    </div>
+
+    <div class="feature-card-2">
+      <h4>Feature Two</h4>
+      <p>Exploring the intersection of typography, color, and spatial composition in digital media.</p>
+    </div>
+
+    <div class="feature-card-3">
+      <h4>Feature Three</h4>
+      <p>Responsive grid systems that adapt seamlessly across desktop, tablet, and mobile devices.</p>
+    </div>
+
+    <div class="tall-quote-panel">
+      <blockquote>"Typography is the craft of endowing human language with a durable visual form."</blockquote>
+    </div>
+
+    <div class="small-caption">
+      <p>Image caption or metadata</p>
+    </div>
+
+    <div class="footer-credits">
+      <p>© 2024 Random Sprout. All rights reserved.</p>
+    </div>
+
+    <!-- Cycle button -->
+    <button class="cycle-btn" aria-label="Cycle layout" title="Cycle layout">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+        <path d="M24 14 L24 34 M14 24 L34 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="layout-indicator">1</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1420 @@
+/* Random Sprout Editorial Layout Cycler - Styles */
+
+/* ============================================
+   CSS Custom Properties - Color System
+   ============================================ */
+
+:root {
+  /* Warm Retro Color System - WCAG AA compliant */
+  --color-teal: #ffd4a3; /* Soft peach - backgrounds */
+  --color-teal-dark: #b85c00; /* Burnt orange - text on light backgrounds */
+  --color-dark: #3d2817; /* Dark brown - primary text */
+  --color-background: #fef8f1; /* Warm off-white - page background */
+  --color-accent: #ff9f5a; /* Warm orange - accents */
+  --color-secondary: #e8b896; /* Tan - secondary blocks */
+  
+  /* Z-Index Layering System - Requirement 14.1 */
+  --z-background: 1;
+  --z-background-animating: 5;
+  --z-content: 10;
+  --z-content-animating: 15;
+  --z-ghost: 100;
+  --z-hamburger: 200;
+  --z-backdrop: 299;
+  --z-nav-overlay: 300;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-top: 50px;
+}
+
+/* ============================================
+   Typography System
+   ============================================ */
+
+/* Requirement 15.2 - Playfair Display for headings */
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Requirement 15.5 - Hero title responsive scaling */
+h1, .hero-title {
+  font-size: clamp(28px, 3.5vw, 48px);
+  margin-bottom: 1rem;
+}
+
+/* Requirement 15.6 - Callout title responsive scaling (desktop) */
+h2, .callout-title {
+  font-size: clamp(20px, 2.5vw, 32px);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: clamp(18px, 2vw, 24px);
+  margin-bottom: 0.5rem;
+}
+
+h4 {
+  font-size: clamp(16px, 1.5vw, 20px);
+  margin-bottom: 0.5rem;
+}
+
+/* Requirement 15.3 - DM Sans for body text and UI elements */
+p, a, button, li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Requirement 15.4 - DM Mono for labels */
+.left-label,
+.right-label,
+.small-caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Requirement 15.7 - Mobile callout title scaling */
+@media (max-width: 600px) {
+  h2, .callout-title {
+    font-size: clamp(18px, 5vw, 26px);
+  }
+}
+
+/* Requirement 18.1, 18.2 - Typography quality (orphans and widows) */
+p {
+  orphans: 3;
+  widows: 3;
+}
+
+/* ============================================
+   Z-Index Layering System
+   ============================================ */
+
+/* Requirement 14.1, 14.2 - Image blocks and color panels (background layer) */
+.hero-image,
+.dark-square,
+.profile-thumb,
+.hero-block,
+.pull-quote-block,
+.accent-callout-block,
+.tall-quote-block {
+  position: relative;
+  z-index: var(--z-background);
+}
+
+/* Visual block styling */
+.hero-block {
+  background-color: var(--color-teal);
+}
+
+.pull-quote-block {
+  background-color: var(--color-secondary);
+}
+
+.accent-callout-block {
+  background-color: var(--color-teal-dark);
+}
+
+.tall-quote-block {
+  background-color: var(--color-accent);
+}
+
+.hero-image {
+  background-color: var(--color-accent);
+}
+
+.dark-square {
+  background-color: var(--color-dark);
+}
+
+/* Requirement 14.5, 14.6 - Text-bearing containers (content layer) */
+.hero-area,
+.body-columns,
+.pull-quote,
+.profile-card,
+.accent-callout,
+.feature-card-1,
+.feature-card-2,
+.feature-card-3,
+.tall-quote-panel,
+.small-caption,
+.footer-credits,
+.left-nav {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* Ensure all text elements have proper z-index */
+.hero-title,
+.callout-title,
+.hero-area h1,
+.hero-area h2,
+.accent-callout h2,
+.pull-quote blockquote,
+.tall-quote-panel blockquote {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* Text content styling - no backgrounds */
+.hero-area,
+.pull-quote,
+.accent-callout,
+.tall-quote-panel {
+  padding: 2rem;
+  background: none;
+}
+
+.accent-callout {
+  color: var(--color-background); /* Light cream text on dark purple background */
+}
+
+.accent-callout h2 {
+  color: var(--color-background);
+}
+
+/* Animation states (applied dynamically by JavaScript) */
+/* Requirement 2.4, 2.5, 14.3 - FLIP repositioning animation */
+.flip-animating {
+  transition: transform 250ms cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* Visual blocks get lower z-index when animating */
+.hero-block.flip-animating,
+.hero-image.flip-animating,
+.pull-quote-block.flip-animating,
+.accent-callout-block.flip-animating,
+.tall-quote-block.flip-animating,
+.dark-square.flip-animating {
+  z-index: var(--z-background-animating);
+}
+
+/* Text content gets higher z-index when animating */
+.hero-area.flip-animating,
+.body-columns.flip-animating,
+.pull-quote.flip-animating,
+.profile-card.flip-animating,
+.accent-callout.flip-animating,
+.feature-card-1.flip-animating,
+.feature-card-2.flip-animating,
+.feature-card-3.flip-animating,
+.tall-quote-panel.flip-animating,
+.small-caption.flip-animating,
+.footer-credits.flip-animating {
+  z-index: var(--z-content-animating);
+}
+
+/* Text fade animations */
+.text-fading-out {
+  animation: text-fade-out 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  z-index: var(--z-content-animating);
+}
+
+.text-fading-in {
+  animation: text-fade-in 200ms cubic-bezier(0, 0, 0.2, 1) forwards;
+  z-index: var(--z-content-animating);
+  opacity: 0 !important;
+}
+
+@keyframes text-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes text-fade-in {
+  0% {
+    opacity: 0;
+    visibility: visible;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Requirement 3.1, 3.2, 3.3 - Appearing element animation */
+.flip-entering {
+  animation: flip-enter 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  z-index: var(--z-animating);
+}
+
+@keyframes flip-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Requirement 4.3, 4.4, 14.4 - Disappearing element animation (ghost clones) */
+.flip-exiting {
+  position: fixed;
+  animation: flip-exit 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  z-index: var(--z-ghost);
+  pointer-events: none;
+}
+
+@keyframes flip-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* Navigation elements */
+/* Cycle button - fixed at top center */
+.cycle-btn {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 250;
+  background: var(--color-background);
+  border: 2px solid var(--color-teal-dark);
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cycle-btn:hover {
+  background: var(--color-teal);
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cycle-btn svg {
+  color: var(--color-teal-dark);
+}
+
+.cycle-btn .layout-indicator {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--color-teal-dark);
+  white-space: nowrap;
+}
+
+/* Requirement 11.3, 12.2, 14.5 - Hamburger button styling */
+.hamburger-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: var(--z-hamburger);
+  display: none; /* Hidden by default on desktop, shown on tablet/mobile */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: stretch;
+}
+
+.hamburger-btn .bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Requirement 13.1, 13.2, 13.3, 13.4 - Hamburger button animation to X */
+.hamburger-btn.open .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger-btn.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.open .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Requirement 12.5 - Navigation backdrop (semi-transparent overlay) */
+.nav-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(26, 31, 46, 0.5); /* Semi-transparent dark overlay */
+  z-index: var(--z-backdrop);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-backdrop.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Requirement 12.3 - Navigation overlay slide-in panel */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background-color: var(--color-background);
+  z-index: var(--z-nav-overlay);
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 60px 24px 24px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-overlay.open {
+  transform: translateX(0);
+}
+
+.nav-overlay .nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nav-overlay .nav-list a {
+  color: var(--color-teal-dark);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-overlay .nav-list a:hover {
+  color: var(--color-dark);
+}
+
+.nav-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--color-dark);
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+
+.nav-close:hover {
+  color: var(--color-teal-dark);
+}
+
+/* ============================================
+   Desktop Grid System (7-column)
+   ============================================ */
+
+/* Requirement 5.1, 5.2 - Base 7-column grid structure */
+.page-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 1fr 1fr 1fr 80px;
+  grid-template-rows: auto;
+  gap: 24px;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* Requirement 5.3, 11.1, 11.2 - Left navigation in side column (desktop only) */
+.left-nav {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+.left-nav .nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.left-nav .nav-list a {
+  color: var(--color-teal-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.left-nav .nav-list a:hover {
+  color: var(--color-dark);
+}
+
+/* Requirement 5.4, 11.1, 11.2 - Rotated vertical labels in side columns */
+.left-label,
+.right-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-teal-dark);
+}
+
+.left-label {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 200px;
+}
+
+.right-label {
+  grid-column: 7;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 200px;
+}
+
+/* Requirement 10.1, 10.2, 10.3, 10.4, 18.1, 18.2 - Multi-column text flow */
+.body-columns {
+  column-count: 2;
+  column-gap: 24px;
+}
+
+.body-columns p {
+  break-inside: avoid;
+  orphans: 3;
+  widows: 3;
+}
+
+/* Single column override for narrow layouts (applied via layout classes) */
+.body-columns.single-column {
+  column-count: 1;
+}
+
+/* ============================================
+   Layout Classes - Grid Positioning
+   ============================================ */
+
+/* Layout 1 - Requirement 8.1, 8.2, 8.3 */
+.layout-1 .hero-block {
+  grid-area: 1 / 2 / 2 / 6;
+}
+
+.layout-1 .hero-area {
+  grid-area: 1 / 2 / 2 / 6;
+  padding: 2rem;
+}
+
+.layout-1 .hero-image {
+  grid-area: 1 / 6 / 3 / 7;
+  background-color: var(--color-teal);
+  min-height: 300px;
+}
+
+.layout-1 .profile-card {
+  grid-area: 2 / 2 / 3 / 4;
+  padding: 1.5rem;
+}
+
+.layout-1 .body-columns {
+  grid-area: 2 / 4 / 3 / 6;
+  padding: 1.5rem;
+}
+
+.layout-1 .pull-quote-block {
+  grid-area: 3 / 2 / 4 / 4;
+}
+
+.layout-1 .pull-quote {
+  grid-area: 3 / 2 / 4 / 4;
+  padding: 2rem;
+}
+
+.layout-1 .accent-callout-block {
+  grid-area: 3 / 4 / 4 / 7;
+}
+
+.layout-1 .accent-callout {
+  grid-area: 3 / 4 / 4 / 7;
+  padding: 2rem;
+}
+
+.layout-1 .feature-card-1 {
+  grid-area: 4 / 2 / 5 / 3;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-1 .feature-card-2 {
+  grid-area: 4 / 3 / 5 / 4;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-1 .feature-card-3 {
+  grid-area: 4 / 4 / 5 / 5;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-1 .small-caption {
+  grid-area: 4 / 5 / 5 / 6;
+  padding: 1rem;
+  color: var(--color-teal-dark);
+}
+
+.layout-1 .footer-credits {
+  grid-area: 5 / 2 / 6 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-1 .dark-square,
+.layout-1 .tall-quote-block,
+.layout-1 .tall-quote-panel {
+  display: none;
+}
+
+/* Layout 2 - Requirement 8.1, 8.2, 8.4 */
+.layout-2 .hero-block {
+  grid-area: 1 / 2 / 2 / 7;
+}
+
+.layout-2 .hero-area {
+  grid-area: 1 / 2 / 2 / 7;
+  padding: 2rem;
+}
+
+.layout-2 .body-columns {
+  grid-area: 2 / 2 / 3 / 5;
+  padding: 1.5rem;
+}
+
+.layout-2 .profile-card {
+  grid-area: 2 / 5 / 3 / 7;
+  padding: 1.5rem;
+}
+
+.layout-2 .pull-quote-block {
+  grid-area: 3 / 2 / 4 / 4;
+}
+
+.layout-2 .pull-quote {
+  grid-area: 3 / 2 / 4 / 4;
+  padding: 2rem;
+}
+
+.layout-2 .accent-callout-block {
+  grid-area: 3 / 4 / 4 / 7;
+}
+
+.layout-2 .accent-callout {
+  grid-area: 3 / 4 / 4 / 7;
+  padding: 2rem;
+}
+
+.layout-2 .feature-card-1 {
+  grid-area: 4 / 2 / 5 / 4;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-2 .feature-card-2 {
+  grid-area: 4 / 4 / 5 / 6;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-2 .small-caption {
+  grid-area: 4 / 6 / 5 / 7;
+  padding: 1rem;
+  color: var(--color-teal-dark);
+}
+
+.layout-2 .footer-credits {
+  grid-area: 5 / 2 / 6 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-2 .hero-image,
+.layout-2 .feature-card-3,
+.layout-2 .dark-square,
+.layout-2 .tall-quote-block,
+.layout-2 .tall-quote-panel {
+  display: none;
+}
+
+/* Layout 3 - Requirement 8.1, 8.2, 8.5 */
+.layout-3 .hero-block {
+  grid-area: 1 / 2 / 2 / 7;
+}
+
+.layout-3 .hero-area {
+  grid-area: 1 / 2 / 2 / 7;
+  padding: 2rem;
+}
+
+.layout-3 .profile-card {
+  grid-area: 2 / 2 / 3 / 3;
+  padding: 1.5rem;
+}
+
+.layout-3 .accent-callout-block {
+  grid-area: 2 / 3 / 3 / 7;
+}
+
+.layout-3 .accent-callout {
+  grid-area: 2 / 3 / 3 / 7;
+  padding: 2rem;
+}
+
+.layout-3 .body-columns {
+  grid-area: 3 / 2 / 4 / 5;
+  padding: 1.5rem;
+}
+
+.layout-3 .pull-quote-block {
+  grid-area: 3 / 5 / 4 / 7;
+}
+
+.layout-3 .pull-quote {
+  grid-area: 3 / 5 / 4 / 7;
+  padding: 2rem;
+}
+
+.layout-3 .feature-card-1 {
+  grid-area: 4 / 2 / 5 / 3;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-3 .feature-card-2 {
+  grid-area: 4 / 3 / 5 / 5;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-3 .feature-card-3 {
+  grid-area: 4 / 5 / 5 / 7;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-3 .footer-credits {
+  grid-area: 5 / 2 / 6 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-3 .hero-image,
+.layout-3 .small-caption,
+.layout-3 .dark-square,
+.layout-3 .tall-quote-block,
+.layout-3 .tall-quote-panel {
+  display: none;
+}
+
+/* Layout 4 - Requirement 8.1, 8.2, 8.6 */
+.layout-4 .hero-block {
+  grid-area: 1 / 2 / 2 / 7;
+}
+
+.layout-4 .hero-area {
+  grid-area: 1 / 2 / 2 / 7;
+  padding: 2rem;
+}
+
+.layout-4 .accent-callout-block {
+  grid-area: 2 / 2 / 3 / 4;
+}
+
+.layout-4 .accent-callout {
+  grid-area: 2 / 2 / 3 / 4;
+  padding: 2rem;
+}
+
+.layout-4 .tall-quote-block {
+  grid-area: 2 / 4 / 4 / 7;
+}
+
+.layout-4 .tall-quote-panel {
+  grid-area: 2 / 4 / 4 / 7;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-4 .body-columns {
+  grid-area: 3 / 2 / 4 / 4;
+  padding: 1.5rem;
+}
+
+.layout-4 .profile-card {
+  grid-area: 4 / 2 / 5 / 4;
+  padding: 1.5rem;
+}
+
+.layout-4 .pull-quote-block {
+  grid-area: 4 / 4 / 5 / 7;
+}
+
+.layout-4 .pull-quote {
+  grid-area: 4 / 4 / 5 / 7;
+  padding: 2rem;
+}
+
+.layout-4 .feature-card-1 {
+  grid-area: 5 / 2 / 6 / 3;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-4 .feature-card-2 {
+  grid-area: 5 / 3 / 6 / 5;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-4 .feature-card-3 {
+  grid-area: 5 / 5 / 6 / 7;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-4 .footer-credits {
+  grid-area: 6 / 2 / 7 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-4 .hero-image,
+.layout-4 .small-caption,
+.layout-4 .dark-square {
+  display: none;
+}
+
+/* Layout 5 - Requirement 8.1, 8.2, 8.7 */
+.layout-5 .hero-block {
+  grid-area: 1 / 2 / 2 / 5;
+}
+
+.layout-5 .hero-area {
+  grid-area: 1 / 2 / 2 / 5;
+  padding: 2rem;
+}
+
+.layout-5 .hero-image {
+  grid-area: 1 / 5 / 2 / 7;
+  background-color: var(--color-teal);
+  min-height: 200px;
+}
+
+.layout-5 .body-columns {
+  grid-area: 2 / 2 / 3 / 5;
+  padding: 1.5rem;
+}
+
+.layout-5 .profile-card {
+  grid-area: 2 / 5 / 3 / 7;
+  padding: 1.5rem;
+}
+
+.layout-5 .accent-callout-block {
+  grid-area: 3 / 2 / 4 / 5;
+}
+
+.layout-5 .accent-callout {
+  grid-area: 3 / 2 / 4 / 5;
+  padding: 2rem;
+}
+
+.layout-5 .feature-card-1 {
+  grid-area: 3 / 5 / 4 / 7;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-5 .feature-card-2 {
+  grid-area: 4 / 5 / 5 / 7;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-5 .feature-card-3 {
+  grid-area: 5 / 5 / 6 / 7;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-5 .pull-quote-block {
+  grid-area: 4 / 2 / 5 / 5;
+}
+
+.layout-5 .pull-quote {
+  grid-area: 4 / 2 / 5 / 5;
+  padding: 2rem;
+}
+
+.layout-5 .footer-credits {
+  grid-area: 6 / 2 / 7 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-5 .small-caption,
+.layout-5 .dark-square,
+.layout-5 .tall-quote-block,
+.layout-5 .tall-quote-panel {
+  display: none;
+}
+
+/* Layout 6 - Requirement 8.1, 8.2, 8.8 */
+.layout-6 .hero-block {
+  grid-area: 1 / 2 / 2 / 6;
+}
+
+.layout-6 .hero-area {
+  grid-area: 1 / 2 / 2 / 6;
+  padding: 2rem;
+}
+
+.layout-6 .dark-square {
+  grid-area: 1 / 6 / 4 / 7;
+  background-color: var(--color-dark);
+  display: block;
+}
+
+.layout-6 .body-columns {
+  grid-area: 2 / 2 / 3 / 4;
+  padding: 1.5rem;
+}
+
+.layout-6 .profile-card {
+  grid-area: 2 / 4 / 3 / 6;
+  padding: 1.5rem;
+}
+
+.layout-6 .pull-quote-block {
+  grid-area: 3 / 2 / 4 / 4;
+}
+
+.layout-6 .pull-quote {
+  grid-area: 3 / 2 / 4 / 4;
+  padding: 2rem;
+}
+
+.layout-6 .accent-callout-block {
+  grid-area: 3 / 4 / 4 / 6;
+}
+
+.layout-6 .accent-callout {
+  grid-area: 3 / 4 / 4 / 6;
+  padding: 2rem;
+}
+
+.layout-6 .feature-card-1 {
+  grid-area: 4 / 2 / 5 / 3;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-6 .feature-card-2 {
+  grid-area: 4 / 3 / 5 / 5;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-6 .feature-card-3 {
+  grid-area: 4 / 5 / 5 / 7;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-6 .footer-credits {
+  grid-area: 5 / 2 / 6 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-6 .hero-image,
+.layout-6 .small-caption,
+.layout-6 .tall-quote-block,
+.layout-6 .tall-quote-panel {
+  display: none;
+}
+
+/* Layout 7 - Requirement 8.1, 8.2, 8.9 */
+.layout-7 .hero-block {
+  grid-area: 1 / 2 / 2 / 5;
+}
+
+.layout-7 .hero-area {
+  grid-area: 1 / 2 / 2 / 5;
+  padding: 2rem;
+}
+
+.layout-7 .profile-card {
+  grid-area: 1 / 5 / 2 / 7;
+  padding: 1.5rem;
+}
+
+.layout-7 .body-columns {
+  grid-area: 2 / 2 / 3 / 5;
+  padding: 1.5rem;
+}
+
+.layout-7 .hero-image {
+  grid-area: 2 / 5 / 3 / 7;
+  background-color: var(--color-teal);
+  min-height: 200px;
+}
+
+.layout-7 .accent-callout-block {
+  grid-area: 3 / 2 / 4 / 4;
+}
+
+.layout-7 .accent-callout {
+  grid-area: 3 / 2 / 4 / 4;
+  padding: 2rem;
+}
+
+.layout-7 .pull-quote-block {
+  grid-area: 3 / 4 / 4 / 7;
+}
+
+.layout-7 .pull-quote {
+  grid-area: 3 / 4 / 4 / 7;
+  padding: 2rem;
+}
+
+.layout-7 .feature-card-1 {
+  grid-area: 4 / 2 / 5 / 4;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-7 .feature-card-2 {
+  grid-area: 4 / 4 / 5 / 6;
+  padding: 1.5rem;
+  border: 1px solid var(--color-teal);
+}
+
+.layout-7 .small-caption {
+  grid-area: 4 / 6 / 5 / 7;
+  padding: 1rem;
+  color: var(--color-teal-dark);
+}
+
+.layout-7 .footer-credits {
+  grid-area: 5 / 2 / 6 / 7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-teal-dark);
+}
+
+.layout-7 .feature-card-3,
+.layout-7 .dark-square,
+.layout-7 .tall-quote-block,
+.layout-7 .tall-quote-panel {
+  display: none;
+}
+
+/* ============================================
+   Tablet Breakpoint (≤1024px)
+   ============================================ */
+
+/* Requirement 6.1, 6.2, 6.3, 6.4, 12.1, 12.2 - Tablet responsive layout */
+@media (max-width: 1024px) {
+  /* Convert to 5-column grid with equal widths */
+  .page-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  
+  /* Hide desktop-only elements */
+  .left-nav,
+  .left-label,
+  .right-label {
+    display: none;
+  }
+  
+  /* Display hamburger button (will be styled in task 7.1) */
+  .hamburger-btn {
+    display: flex;
+  }
+  
+  /* Remap Layout 1 to 5-column coordinate space */
+  /* Desktop col 2-6 → Tablet col 1-5 */
+  .layout-1 .hero-area {
+    grid-area: 1 / 1 / 2 / 5;
+  }
+  
+  .layout-1 .hero-image {
+    grid-area: 1 / 5 / 3 / 6;
+  }
+  
+  .layout-1 .profile-card {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  
+  .layout-1 .body-columns {
+    grid-area: 2 / 3 / 3 / 5;
+  }
+  
+  .layout-1 .pull-quote {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+  
+  .layout-1 .accent-callout {
+    grid-area: 3 / 3 / 4 / 6;
+  }
+  
+  .layout-1 .feature-card-1 {
+    grid-area: 4 / 1 / 5 / 2;
+  }
+  
+  .layout-1 .feature-card-2 {
+    grid-area: 4 / 2 / 5 / 3;
+  }
+  
+  .layout-1 .feature-card-3 {
+    grid-area: 4 / 3 / 5 / 4;
+  }
+  
+  .layout-1 .small-caption {
+    grid-area: 4 / 4 / 5 / 5;
+  }
+  
+  .layout-1 .footer-credits {
+    grid-area: 5 / 1 / 6 / 6;
+  }
+  
+  /* Remap Layout 2 to 5-column coordinate space */
+  .layout-2 .hero-area {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+  
+  .layout-2 .body-columns {
+    grid-area: 2 / 1 / 3 / 4;
+  }
+  
+  .layout-2 .profile-card {
+    grid-area: 2 / 4 / 3 / 6;
+  }
+  
+  .layout-2 .pull-quote {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+  
+  .layout-2 .accent-callout {
+    grid-area: 3 / 3 / 4 / 6;
+  }
+  
+  .layout-2 .feature-card-1 {
+    grid-area: 4 / 1 / 5 / 3;
+  }
+  
+  .layout-2 .feature-card-2 {
+    grid-area: 4 / 3 / 5 / 5;
+  }
+  
+  .layout-2 .small-caption {
+    grid-area: 4 / 5 / 5 / 6;
+  }
+  
+  .layout-2 .footer-credits {
+    grid-area: 5 / 1 / 6 / 6;
+  }
+  
+  /* Remap Layout 3 to 5-column coordinate space */
+  .layout-3 .hero-area {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+  
+  .layout-3 .profile-card {
+    grid-area: 2 / 1 / 3 / 2;
+  }
+  
+  .layout-3 .accent-callout {
+    grid-area: 2 / 2 / 3 / 6;
+  }
+  
+  .layout-3 .body-columns {
+    grid-area: 3 / 1 / 4 / 4;
+  }
+  
+  .layout-3 .pull-quote {
+    grid-area: 3 / 4 / 4 / 6;
+  }
+  
+  .layout-3 .feature-card-1 {
+    grid-area: 4 / 1 / 5 / 2;
+  }
+  
+  .layout-3 .feature-card-2 {
+    grid-area: 4 / 2 / 5 / 4;
+  }
+  
+  .layout-3 .feature-card-3 {
+    grid-area: 4 / 4 / 5 / 6;
+  }
+  
+  .layout-3 .footer-credits {
+    grid-area: 5 / 1 / 6 / 6;
+  }
+  
+  /* Remap Layout 4 to 5-column coordinate space */
+  .layout-4 .hero-area {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+  
+  .layout-4 .accent-callout {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  
+  .layout-4 .tall-quote-panel {
+    grid-area: 2 / 3 / 4 / 6;
+  }
+  
+  .layout-4 .body-columns {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+  
+  .layout-4 .profile-card {
+    grid-area: 4 / 1 / 5 / 3;
+  }
+  
+  .layout-4 .pull-quote {
+    grid-area: 4 / 3 / 5 / 6;
+  }
+  
+  .layout-4 .feature-card-1 {
+    grid-area: 5 / 1 / 6 / 2;
+  }
+  
+  .layout-4 .feature-card-2 {
+    grid-area: 5 / 2 / 6 / 4;
+  }
+  
+  .layout-4 .feature-card-3 {
+    grid-area: 5 / 4 / 6 / 6;
+  }
+  
+  .layout-4 .footer-credits {
+    grid-area: 6 / 1 / 7 / 6;
+  }
+  
+  /* Remap Layout 5 to 5-column coordinate space */
+  .layout-5 .hero-area {
+    grid-area: 1 / 1 / 2 / 4;
+  }
+  
+  .layout-5 .hero-image {
+    grid-area: 1 / 4 / 2 / 6;
+  }
+  
+  .layout-5 .body-columns {
+    grid-area: 2 / 1 / 3 / 4;
+  }
+  
+  .layout-5 .profile-card {
+    grid-area: 2 / 4 / 3 / 6;
+  }
+  
+  .layout-5 .accent-callout {
+    grid-area: 3 / 1 / 4 / 4;
+  }
+  
+  .layout-5 .feature-card-1 {
+    grid-area: 3 / 4 / 4 / 6;
+  }
+  
+  .layout-5 .feature-card-2 {
+    grid-area: 4 / 4 / 5 / 6;
+  }
+  
+  .layout-5 .feature-card-3 {
+    grid-area: 5 / 4 / 6 / 6;
+  }
+  
+  .layout-5 .pull-quote {
+    grid-area: 4 / 1 / 5 / 4;
+  }
+  
+  .layout-5 .footer-credits {
+    grid-area: 6 / 1 / 7 / 6;
+  }
+  
+  /* Remap Layout 6 to 5-column coordinate space */
+  .layout-6 .hero-area {
+    grid-area: 1 / 1 / 2 / 5;
+  }
+  
+  .layout-6 .dark-square {
+    grid-area: 1 / 5 / 4 / 6;
+  }
+  
+  .layout-6 .body-columns {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  
+  .layout-6 .profile-card {
+    grid-area: 2 / 3 / 3 / 5;
+  }
+  
+  .layout-6 .pull-quote {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+  
+  .layout-6 .accent-callout {
+    grid-area: 3 / 3 / 4 / 5;
+  }
+  
+  .layout-6 .feature-card-1 {
+    grid-area: 4 / 1 / 5 / 2;
+  }
+  
+  .layout-6 .feature-card-2 {
+    grid-area: 4 / 2 / 5 / 4;
+  }
+  
+  .layout-6 .feature-card-3 {
+    grid-area: 4 / 4 / 5 / 6;
+  }
+  
+  .layout-6 .footer-credits {
+    grid-area: 5 / 1 / 6 / 6;
+  }
+  
+  /* Remap Layout 7 to 5-column coordinate space */
+  .layout-7 .hero-area {
+    grid-area: 1 / 1 / 2 / 4;
+  }
+  
+  .layout-7 .profile-card {
+    grid-area: 1 / 4 / 2 / 6;
+  }
+  
+  .layout-7 .body-columns {
+    grid-area: 2 / 1 / 3 / 4;
+  }
+  
+  .layout-7 .hero-image {
+    grid-area: 2 / 4 / 3 / 6;
+  }
+  
+  .layout-7 .accent-callout {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+  
+  .layout-7 .pull-quote {
+    grid-area: 3 / 3 / 4 / 6;
+  }
+  
+  .layout-7 .feature-card-1 {
+    grid-area: 4 / 1 / 5 / 3;
+  }
+  
+  .layout-7 .feature-card-2 {
+    grid-area: 4 / 3 / 5 / 5;
+  }
+  
+  .layout-7 .small-caption {
+    grid-area: 4 / 5 / 5 / 6;
+  }
+  
+  .layout-7 .footer-credits {
+    grid-area: 5 / 1 / 6 / 6;
+  }
+  
+  /* Adjust multi-column text flow for tablet */
+  .body-columns {
+    column-gap: 18px;
+  }
+}
+
+/* ============================================
+   Mobile Breakpoint (≤600px)
+   ============================================ */
+
+/* Requirement 7.1, 7.2, 7.3, 7.4, 7.5, 10.5, 15.7 - Mobile responsive layout */
+@media (max-width: 600px) {
+  /* Convert to 2-column grid with equal widths */
+  .page-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+  
+  /* Override all layout classes with universal stacking order */
+  /* All components stack vertically, spanning both columns */
+  .page-grid > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+  
+  /* Set body-columns to single column */
+  .body-columns {
+    column-count: 1;
+    column-gap: 0;
+  }
+  
+  /* Adjust callout title font size with mobile clamp() */
+  h2, .callout-title {
+    font-size: clamp(18px, 5vw, 26px);
+  }
+}
